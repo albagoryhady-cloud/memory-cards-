@@ -13,7 +13,7 @@ const themes = [
     {
         name: "الغابة البرية 🦁",
         minLevel: 11, maxLevel: 15,
-        emojis: ['🦁', '🐯', '🐘', 'giraffe', '🐵', '🐍', '🌴', '🦓', '🦏', '🦜', '🦩', '🐆', '🐻', '🐺', '🦉']
+        emojis: ['🦁', '🐯', '🐘', '🦒', '🐵', '🐍', '🌴', '🦓', '🦏', '🦜', '🦩', '🐆', '🐻', '🐺', '🦉']
     },
     {
         name: "عالم الفضاء 🚀",
@@ -92,6 +92,24 @@ function getPairsForLevel(lvl) {
     return Math.min(calculated, 15);
 }
 
+// 4 أعمدة على الموبايل، وعدد أكبر على الشاشات الكبيرة
+const SMALL_SCREEN_QUERY = '(max-width: 480px)';
+
+function getGridColumns(totalCards) {
+    if (window.matchMedia(SMALL_SCREEN_QUERY).matches) return 4;
+    if (totalCards <= 16) return 4;
+    if (totalCards <= 24) return 5;
+    return 6;
+}
+
+function applyGridColumns(totalCards) {
+    if (!totalCards) return;
+    gridContainer.style.gridTemplateColumns = `repeat(${getGridColumns(totalCards)}, 1fr)`;
+}
+
+// لو المستخدم لف الموبايل أو غيّر حجم النافذة، نعيد حساب الأعمدة
+window.addEventListener('resize', () => applyGridColumns(cards.length));
+
 function initLevel() {
     targetPairs = getPairsForLevel(currentLevel);
 
@@ -112,15 +130,8 @@ function initLevel() {
     cards = [...selectedEmojis, ...selectedEmojis];
     shuffle(cards);
 
-    // تقسيم أعمدة الشبكة حسب عدد الكروت
-    const totalCards = cards.length;
-    let cols = 4;
-    if (totalCards <= 10) cols = 4;
-    else if (totalCards <= 16) cols = 4;
-    else if (totalCards <= 24) cols = 5;
-    else cols = 6;
-
-    gridContainer.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+    // تقسيم أعمدة الشبكة حسب عدد الكروت وحجم الشاشة
+    applyGridColumns(cards.length);
     gridContainer.innerHTML = '';
 
     flippedCards = [];
@@ -253,7 +264,7 @@ function checkAndSaveLeaderboard() {
 
     if (isNewRecord) {
         setTimeout(() => {
-            const playerName = prompt(`🎉 أداء مذهل! حققت رقماً قياسياً جديداً للمرحلة ${currentLevel}!\nأدخل اسمك لتسجيله في الأبطال:`) || "بطل مجهول";
+            const playerName = prompt(`🎉 أداء مذهل! رقم قياسي جديد للمرحلة ${currentLevel} (هيتحفظ على جهازك).\nاكتب اسمك:`) || "بطل مجهول";
             const newRecord = {
                 name: playerName,
                 seconds: secondsElapsed,

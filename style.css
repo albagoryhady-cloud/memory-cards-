@@ -198,11 +198,66 @@ h1 {
     cursor: pointer;
 }
 
-.developer-footer {
-    margin-top: 12px;
-    font-size: 0.75rem;
-    color: #8f94fb;
-    opacity: 0.85;
-    font-family: monospace, sans-serif;
-    direction: ltr !important;
+.lb-note {
+    margin-top: 4px;
+    font-size: 0.68rem;
+    color: #7a7a99;
+}
+
+/* الموبايل: 4 أعمدة وخطوط على قد الشاشة */
+@media (max-width: 480px) {
+    body {
+        padding: 6px;
+        align-items: flex-start;
+    }
+
+    .card {
+        max-width: 100%;
+        padding: 10px;
+        border-radius: 16px;
+    }
+
+    h1 {
+        font-size: 1.3rem;
+    }
+
+    .theme-badge {
+        font-size: 0.78rem;
+    }
+
+    .level-nav {
+        margin-bottom: 8px;
+    }
+
+    .nav-btn {
+        padding: 8px 6px;
+        font-size: 0.72rem;
+    }
+
+    .leaderboard-box {
+        padding: 5px;
+        font-size: 0.75rem;
+    }
+
+    .stats-container {
+        padding: 6px 8px;
+        margin-bottom: 10px;
+    }
+
+    .stat-value {
+        font-size: 0.95rem;
+    }
+
+    .grid-container {
+        gap: 4px;
+        margin-bottom: 12px;
+    }
+
+    .card-back {
+        font-size: clamp(0.85rem, 4.5vw, 1.2rem);
+    }
+
+    .card-front {
+        font-size: clamp(1rem, 5.5vw, 1.4rem);
+    }
 }
